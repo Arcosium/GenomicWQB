@@ -36,7 +36,7 @@ def test_two_datasets_does_not_lose_margin_credit(monkeypatch):
     monkeypatch.setattr(w, '_datasets_used_by_code', lambda code: {'a', 'b'})
     r = _row(1, 'rank(f1)', 1.5, margin=0.002)
     assert w._drain_key(r, set())[0] is True
-    assert w._drain_key(r, set())[3] is False
+    assert w._drain_key(r, set())[4] is False
 
 
 def test_same_fields_fall_back_to_sharpe(monkeypatch):
@@ -44,3 +44,34 @@ def test_same_fields_fall_back_to_sharpe(monkeypatch):
     seen = {'f1'}
     lo, hi = _row(1, 'rank(f1)', 1.3), _row(2, 'ts_rank(f1, 20)', 1.9)
     assert max([lo, hi], key=lambda r: w._drain_key(r, seen)) is hi
+
+
+def test_turnover_target_and_field_count_break_queue_ties(monkeypatch):
+    monkeypatch.setattr(w, '_datasets_used_by_code', lambda code: {'ds'})
+    compact = _row(1, 'rank(close)', 1.5, .001)
+    complex_row = _row(2, 'rank(close + volume)', 2.2, .001)
+    compact['metrics']['turnover'] = '10%'
+    complex_row['metrics']['turnover'] = .12
+    assert w._drain_key(compact, set()) > w._drain_key(complex_row, set())
+    for turnover in (.015, .0999, .1501, None, 0, 'nan'):
+        compact['metrics']['turnover'] = turnover
+        assert w._drain_key(compact, set()) < w._drain_key(complex_row, set())
+
+
+def test_queue_cost_units_and_unmeasured():
+    from server.criteria import queue_cost_metrics
+    assert queue_cost_metrics({'turnover': '10%', 'margin': '10bp'}) == (.10, .001)
+    legacy = {'returns': .0504, 'turnover': .10}
+    assert not w._low_margin(legacy)
+    assert w._drain_key({'id': 1, 'metrics': legacy}, set())[0]
+    assert queue_cost_metrics({'turnover': 'nan', 'margin': 'inf'}) == (None, None)
+
+
+def test_queue_turnover_bands_by_region():
+    for region in ('GLB', 'USA', None):
+        row = _row(1, 'rank(close)', 2, region=region)
+        for turnover in (.015, .0999, .10, .1004, .15, .1501, .20, .30, .70):
+            row['metrics']['turnover'] = turnover
+            preferred = (.10 <= turnover <= .15 or
+                         (region in ('USA', None) and .20 <= turnover <= .30))
+            assert w._drain_key(row, set())[1] == preferred, (region, turnover)

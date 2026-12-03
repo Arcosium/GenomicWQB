@@ -432,7 +432,7 @@
     else if (alive) label = '워커 살아있음';
     else label = 'idle';
     stateText.textContent = label + ` (${s.current_status || 'idle'})`;
-    stateRound.textContent = s.current_round != null ? `#${s.current_round}` : '—';
+    stateRound.textContent = s.current_round != null ? `#${s.current_round}` : '–';
     stateCompleted.textContent = String(s.last_round_num || 0);
     stateErrors.textContent = String(s.errors_count || 0);
 
@@ -450,7 +450,7 @@
       else { pillText.textContent = 'IDLE'; }
     }
     const topRound = $('#top-round-num');
-    if (topRound) topRound.textContent = s.current_round != null ? String(s.current_round) : '—';
+    if (topRound) topRound.textContent = s.current_round != null ? String(s.current_round) : '–';
 
     // 파이프라인 애니메이션 on/off
     const pl = $('#pipeline');
@@ -680,7 +680,7 @@
 
   // 종이/잉크 원장 테마 — 스펙 12번 차트 레시피 5색을 그대로 사용(순서·의미 고정).
   const ORIGIN_COLOR = {
-    rand: '#1C1914', mut: '#8C6D3B', xo: '#3F6B45', fix: '#8C2F1A', etc: '#6E675A',
+    rand: 'var(--o-rand)', mut: 'var(--o-mut)', xo: 'var(--o-xo)', fix: 'var(--o-fix)', etc: 'var(--o-etc)',
   };
   const ORIGIN_LABEL = { rand: '탐색', mut: '변이', xo: '교차', fix: '개선', etc: '기타' };
 
@@ -716,7 +716,7 @@
   function selfCorrOf(a) { let c = numOrNull(a.self_corr); if (c == null && a.metrics) c = numOrNull(a.metrics.self_corr); return c; }
   function fitnessOf(a) { let f = numOrNull(a.fitness); if (f == null && a.metrics) f = numOrNull(a.metrics.fitness); return f; }
   // Sharpe 품질 색상 계층 (ok ≥1.5 · gold ≥1.0 · red-deep else). 오리진 색과 구분되는 톤.
-  function sharpeColor(s) { if (s == null) return '#6E675A'; if (s >= GATE_SHARPE_HI) return '#3F6B45'; if (s >= 1.0) return '#8C6D3B'; return '#8C2F1A'; }
+  function sharpeColor(s) { if (s == null) return 'var(--ink-faint)'; if (s >= GATE_SHARPE_HI) return 'var(--ok)'; if (s >= 1.0) return 'var(--gold)'; return 'var(--error)'; }
 
   function parseOrigin(a) {
     const gen = Number(a.generation || 0);
@@ -872,7 +872,7 @@
       }));
       const lbl = svgEl('text', {
         x: mL - 8, y: yy + 3.5, 'text-anchor': 'end',
-        fill: '#6E675A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        fill: 'var(--ink-faint)', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
       });
       lbl.textContent = metric === 'sharpe' ? v.toFixed(1) : String(Math.round(v));
       svg.appendChild(lbl);
@@ -909,7 +909,7 @@
       if (g.phase > 0) continue;    // focus sub-round 라벨은 생략 (툴팁으로 확인)
       const lbl = svgEl('text', {
         x: xOf(i), y: H - 6, 'text-anchor': 'middle',
-        fill: '#6E675A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+        fill: 'var(--ink-faint)', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
       });
       lbl.textContent = 'R' + g.roundNum;
       svg.appendChild(lbl);
@@ -938,7 +938,7 @@
           r: submitted ? 4.5 : 3.2,
           fill: ORIGIN_COLOR[o.op] || ORIGIN_COLOR.etc,
           'fill-opacity': submitted ? 1 : 0.82,
-          stroke: submitted ? '#1C1914' : '#F5F1E8',
+          stroke: submitted ? 'var(--ink)' : 'var(--paper)',
           'stroke-width': submitted ? 1.6 : 1,
         });
         gDots.appendChild(c);
@@ -1077,7 +1077,7 @@
 
   function svgText(x, y, txt, opts) {
     const el = svgEl('text', Object.assign({
-      x, y, fill: '#6E675A', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
+      x, y, fill: 'var(--ink-faint)', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace',
     }, opts || {}));
     el.textContent = txt;
     return el;
@@ -1135,7 +1135,7 @@
       const v = maxX * (k / 4), xx = xOf(v);
       svg.appendChild(svgText(xx, H - 8, X.pct ? (v * 100).toFixed(0) + '%' : v.toFixed(1), { 'text-anchor': 'middle' }));
     }
-    svg.appendChild(svgText(mL, H - 18, X.label + ' →', { 'text-anchor': 'start', fill: '#6E675A' }));
+    svg.appendChild(svgText(mL, H - 18, X.label + ' →', { 'text-anchor': 'start', fill: 'var(--ink-faint)' }));
     // 게이트 기준선 — y 축은 수평, x 축은 수직.
     const GCOL = ['rgba(140,109,59,0.5)', 'rgba(63,107,69,0.5)'];
     Y.gates.forEach((gv, i) => {
@@ -1159,7 +1159,7 @@
     }
     if (front.length > 1) {
       const d = front.map((p, i) => (i ? 'L' : 'M') + xOf(p.xv).toFixed(1) + ' ' + yOf(p.yv).toFixed(1)).join(' ');
-      svg.appendChild(svgEl('path', { d, fill: 'none', stroke: '#A63A22', 'stroke-width': 1.4, 'stroke-opacity': 0.6 }));
+      svg.appendChild(svgEl('path', { d, fill: 'none', stroke: 'var(--red)', 'stroke-width': 1.4, 'stroke-opacity': 0.6 }));
     }
     const frontSet = new Set(front.map((p) => p.a));
 
@@ -1169,9 +1169,9 @@
       const col = ORIGIN_COLOR[p.o.op] || ORIGIN_COLOR.etc;
       if (onFront) {
         const r = p.submitted ? 5 : 4;
-        svg.appendChild(svgEl('path', { d: `M ${x} ${y - r} L ${x + r} ${y} L ${x} ${y + r} L ${x - r} ${y} Z`, fill: col, stroke: '#A63A22', 'stroke-width': 1.3 }));
+        svg.appendChild(svgEl('path', { d: `M ${x} ${y - r} L ${x + r} ${y} L ${x} ${y + r} L ${x - r} ${y} Z`, fill: col, stroke: 'var(--red)', 'stroke-width': 1.3 }));
       } else {
-        svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: p.submitted ? 4 : 2.8, fill: col, 'fill-opacity': 0.8, stroke: p.submitted ? '#1C1914' : '#F5F1E8', 'stroke-width': p.submitted ? 1.4 : 0.8 }));
+        svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: p.submitted ? 4 : 2.8, fill: col, 'fill-opacity': 0.8, stroke: p.submitted ? 'var(--ink)' : 'var(--paper)', 'stroke-width': p.submitted ? 1.4 : 0.8 }));
       }
       _scatterDots.push({ x, y, a: p.a, o: p.o, front: onFront,
                           text: `${Y.label} ${fmt(Y, p.yv)} · ${X.label} ${fmt(X, p.xv)}` });
@@ -1315,7 +1315,7 @@
     for (const d of sorted.slice(0, 18)) {
       const tr = document.createElement('tr');
       const rate = Number(d.win_rate || 0);
-      const rateColor = rate >= 0.5 ? '#3F6B45' : rate >= 0.25 ? '#8C6D3B' : '#8C2F1A';
+      const rateColor = rate >= 0.5 ? 'var(--ok)' : rate >= 0.25 ? 'var(--gold)' : 'var(--error)';
       tr.innerHTML = `
         <td>${DL_CAT_LABEL[d.category] || d.category}</td>
         <td>${DL_DIR_LABEL[d.directive] || d.directive}</td>
@@ -1502,6 +1502,15 @@
     renderSubmitQueue();
   }
 
+  function queueMetric(value) {
+    if (!Number.isFinite(value)) return '–';
+    const rounded = Number(value.toFixed(4));
+    if (Number.isInteger(rounded) && Math.abs(value - rounded) > 1e-12 * Math.max(1, Math.abs(value))) {
+      return (value < rounded ? '<' : '>') + rounded;
+    }
+    return String(rounded);
+  }
+
   function renderSubmitQueue() {
     const rows = _sqRows;
     const table = $('#sq-table');
@@ -1532,12 +1541,13 @@
         pick.appendChild(cb);
       }
       tr.appendChild(pick);
-      tr.appendChild(td(row.kind === 'theme' ? '🎯 테마' : '📆 예산', 'dim'));
+      tr.appendChild(td(row.kind === 'theme' ? '테마' : row.kind === 'manual' ? '수동' : row.kind === 'super' ? '슈퍼' : '예산', 'dim'));
       tr.appendChild(td(row.wqb_alpha_id));
       const m = row.metrics || {};
       tr.appendChild(td(num(m.sharpe), 'num'));
       tr.appendChild(td(num(m.fitness), 'num'));
-      tr.appendChild(td(num(m.turnover), 'num'));
+      tr.appendChild(td(queueMetric(row.turnover_pct), 'num'));
+      tr.appendChild(td(queueMetric(row.margin_bps), 'num'));
       const stLabel = { pending: '대기', submitting: '제출 중…', submitted: '✅ 제출됨',
                         rejected: '거절됨' }[row.status] || row.status;
       tr.appendChild(td(stLabel));
@@ -1677,8 +1687,8 @@
       const sh = sharpeOf(a);
       const c2 = td('num', sh != null ? sh.toFixed(2) : '—'); c2.style.color = sharpeColor(sh); c2.style.fontWeight = '600'; tr.appendChild(c2);
       const fi = fitnessOf(a); tr.appendChild(td('num', fi != null ? fi.toFixed(2) : '—'));
-      const tv = turnoverOf(a); const c4 = td('num', tv != null ? (tv * 100).toFixed(0) + '%' : '—'); if (tv != null && tv > TURNOVER_CAP) c4.style.color = '#8C2F1A'; tr.appendChild(c4);
-      const cv = selfCorrOf(a); const c5 = td('num', cv != null ? cv.toFixed(2) : '—'); if (cv != null && cv > SELF_CORR_GATE) c5.style.color = '#8C2F1A'; tr.appendChild(c5);
+      const tv = turnoverOf(a); const c4 = td('num', tv != null ? (tv * 100).toFixed(0) + '%' : '—'); if (tv != null && tv > TURNOVER_CAP) c4.style.color = 'var(--error)'; tr.appendChild(c4);
+      const cv = selfCorrOf(a); const c5 = td('num', cv != null ? cv.toFixed(2) : '—'); if (cv != null && cv > SELF_CORR_GATE) c5.style.color = 'var(--error)'; tr.appendChild(c5);
       tr.appendChild(td('num', `${a.pass_count || 0}/${(Number(a.pass_count || 0) + Number(a.fail_count || 0))}`));
       const univ = a.universe || (genes && genes.universe) || '—';
       const neut = a.neutralization || (genes && genes.neut) || '—';

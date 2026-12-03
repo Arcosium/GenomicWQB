@@ -295,6 +295,8 @@ def _f(v):
         unit, s = 1.0 / 100, s[:-1]
     elif s.endswith('‱'):
         unit, s = 1.0 / 10000, s[:-1]
+    elif s.lower().endswith('bps'):
+        unit, s = 1.0 / 10000, s[:-3]
     elif s[-2:].lower() == 'bp':
         unit, s = 1.0 / 10000, s[:-2]
     s = s.replace(',', '').strip()
@@ -542,6 +544,19 @@ def good_margin(region=None) -> float:
 SLOW_TURNOVER_TARGET = 0.12
 STANDARD_TURNOVER_TARGET = 0.15
 SLOW_TURNOVER_MAX = 0.20
+
+
+def meets_margin_target(value, region=None):
+    target = good_margin(region)
+    return value is not None and (value >= target or math.isclose(value, target, rel_tol=1e-12))
+
+
+def queue_cost_metrics(metrics):
+    """큐 정렬과 화면에서 공유하는 비율. 누락·비유한 값은 미측정으로 둔다."""
+    t = _f(metrics.get('turnover'))
+    m = margin(metrics)
+    return (t if t is not None and math.isfinite(t) and t >= 0 else None,
+            m if m is not None and math.isfinite(m) else None)
 
 
 def ht_eligible_region(region) -> bool:

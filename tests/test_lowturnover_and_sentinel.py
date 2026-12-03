@@ -51,10 +51,10 @@ def test_sentinel_off_renders_identically():
 
 def test_sentinel_wraps_every_raw_field():
     """센티널은 원시 필드마다 감싼다 — 한 칸만 감싸면 나머지가 신호를 뒤집는다."""
-    g = _g(sentinel='-1')
+    g = _g(fields=('close', 'open', 'volume'), combine='spread', sentinel='-1')
     code = gm.render(g)
-    assert code.count('to_nan(') == len({f for f in g.fields}) or 'to_nan(' in code
-    assert 'value=-1' in code
+    for field in ('close', 'open'):
+        assert f'to_nan({field},value=-1)' in code
 
 
 def test_sentinel_survives_a_round_trip():

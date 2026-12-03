@@ -140,8 +140,8 @@ _GOOD_MARGIN_DEFAULT = _criteria.GOOD_MARGIN_DEFAULT
 
 
 def _low_margin(metrics: dict) -> bool:
-    margin = _criteria.margin(metrics or {})
-    return margin is not None and margin < _criteria.good_margin((metrics or {}).get('region'))
+    _, margin = _criteria.queue_cost_metrics(metrics or {})
+    return margin is not None and not _criteria.meets_margin_target(margin, (metrics or {}).get('region'))
 
 
 def _margin_release_window(now=None) -> bool:
@@ -165,18 +165,22 @@ def _pyramid_counts(user_id: int) -> dict | None:
 
 
 def _drain_key(row: dict, seen_fields: set, pyramid_counts: dict | None = None) -> tuple:
-    """margin 충족 → 신선 필드 → 미달 피라미드 → 단일 데이터셋 → Sharpe."""
-    from . import pyramids
+    """지역 마진선, 목표 회전율, 신선 필드, 미달 피라미드, 단일 데이터셋, 필드 수, Sharpe 순."""
+    from . import pyramids, reward
     code = str(row.get('code') or '')
     metrics = row.get('metrics') or {}
-    fresh = bool(_alpha_ast.fields_used(code) - seen_fields)
-    margin = _criteria.margin(metrics)
-    good = margin is not None and margin >= _criteria.good_margin(metrics.get('region'))
+    fields = _alpha_ast.fields_used(code)
+    fresh = bool(fields - seen_fields)
+    turnover, margin = _criteria.queue_cost_metrics(metrics)
+    preferred_turnover = (turnover is not None and
+                          reward._turnover_term(turnover, region=metrics.get('region')) == 1.0)
+    good = _criteria.meets_margin_target(margin, metrics.get('region'))
     cells = {x.strip().upper() for x in str(metrics.get('pyramids') or '').split(',') if x.strip()}
     short = pyramid_counts is not None and any(
         pyramid_counts.get(c, 0) < pyramids.PYRAMID_MIN for c in cells)
     solo = len(_datasets_used_by_code(code)) == 1
-    return (good, fresh, short, solo, _metric_float(row, 'sharpe'), -int(row['id']))
+    return (good, preferred_turnover, fresh, short, solo, -len(fields) if fields else float('-inf'),
+            _metric_float(row, 'sharpe'), -int(row['id']))
 
 
 _PP_CLOSED_CACHE: dict = {}     # user_id → (조회 시각, 결과)
@@ -989,7 +993,7 @@ class Worker(threading.Thread):
                 rows = [r for r in rows if not _low_margin(r.get('metrics') or {})]
             if not rows:
                 return None
-            # margin 품질선 → 신선 필드 → 미달 피라미드 칸 순.
+            # 지역 마진선과 회전율 보상 대역을 먼저 보고 다양성과 단순성을 비교한다.
             _seen = _quarter_submitted_fields(self.user_id)
             _counts = _pyramid_counts(self.user_id)         # 칸 집계는 판당 1회
             row = max(rows, key=lambda r: _drain_key(r, _seen, _counts))

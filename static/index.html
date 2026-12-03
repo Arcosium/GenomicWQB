@@ -4,22 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GenomicWQB — Evolution Observatory</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- ⚠ Cloudflare 가 css/js 를 4시간 엣지캐시(max-age=14400 덮어씀) — 배포 시 반드시 ?v= 를 올릴 것 -->
-  <link rel="stylesheet" href="/style.css?v=40" />
+  <link rel="stylesheet" href="/style.css?v=20261203" />
 </head>
 <body>
   <header class="topbar">
     <div class="mast-row">
       <div class="brand">
         <h1 class="brand-main">Genomic<span class="accent">WQB</span></h1>
-        <div class="brand-sub">Genome Evolution Observatory</div>
+        <div class="brand-sub">알파 리서치</div>
       </div>
       <div class="top-live" id="top-live" hidden>
         <span class="run-pill" id="run-pill"><span class="dot"></span><span id="run-pill-text">idle</span></span>
-        <span class="top-round">ROUND <strong id="top-round-num">—</strong></span>
+        <span class="top-round">ROUND <strong id="top-round-num">–</strong></span>
       </div>
       <div class="user-info" id="user-info" hidden>
         <span id="user-name"></span>
@@ -34,7 +31,7 @@
     <div class="card">
       <div class="login-mast">
         <div class="login-brand">Genomic<span class="accent">WQB</span></div>
-        <div class="login-sub">Genome Evolution Observatory</div>
+        <div class="login-sub">알파 리서치</div>
         <hr class="double-rule login-rule">
       </div>
       <div class="tab-toggle">
@@ -102,14 +99,14 @@
         </div>
         <div class="status-block">
           <div class="kv"><span class="k">상태</span><span class="v" id="state-text">idle</span></div>
-          <div class="kv"><span class="k">현재 라운드</span><span class="v" id="state-round">—</span></div>
+          <div class="kv"><span class="k">현재 라운드</span><span class="v" id="state-round">–</span></div>
           <div class="kv"><span class="k">완료 라운드</span><span class="v" id="state-completed">0</span></div>
           <div class="kv"><span class="k">오류 패턴</span><span class="v" id="state-errors">0</span></div>
         </div>
       </div>
       <div class="account-strip" id="account-section">
-        <span>계정 유형: <strong id="account-type-current">—</strong></span>
-        <span id="account-upgrade-prompt">— 일반 → Research Consultant로 전환:</span>
+        <span>계정 유형: <strong id="account-type-current">–</strong></span>
+        <span id="account-upgrade-prompt">Research Consultant 전환</span>
         <button type="button" id="btn-upgrade-rc" class="btn-upgrade-rc">Research Consultant로 전환</button>
         <button type="button" id="btn-persona-open" class="btn-upgrade-rc" hidden
                 title="WQB biometric 인증 패널을 엽니다 (인증 링크 재발급 포함)">WQB 인증 / 링크 재발급</button>
@@ -205,7 +202,7 @@
       <div class="card-head" role="button" tabindex="0" aria-expanded="true">
         <h2>제출 대기 <span class="micro">Submit Queue</span></h2>
         <div class="card-tools">
-          <span class="micro">행 클릭 — 알파 상세</span>
+          <span class="micro">행을 눌러 상세 보기</span>
           <button type="button" class="mini-btn" id="sq-del" disabled>선택 삭제</button>
           <span class="rs-chev" aria-hidden="true">▾</span>
         </div>
@@ -215,7 +212,7 @@
           <thead>
             <tr>
               <th class="sq-pick"><input type="checkbox" id="sq-all" aria-label="전체 선택"></th>
-              <th>종류</th><th>알파</th><th>Sharpe</th><th>Fitness</th><th>Turnover</th><th>상태</th><th>비고</th><th></th>
+              <th>종류</th><th>알파</th><th>Sharpe</th><th>Fitness</th><th>회전율 (%)</th><th>마진 (bps)</th><th>상태</th><th>비고</th><th></th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -230,7 +227,7 @@
       <div class="card-head">
         <h2>제출 내역 <span class="micro">Submit History · 제출 성공</span></h2>
         <div class="card-tools">
-          <span class="micro">행 클릭 — 알파 상세</span>
+          <span class="micro">행을 눌러 상세 보기</span>
           <div class="seg-toggle" id="submit-mode" role="radiogroup" aria-label="제출 방식"
                title="자동 제출: 기준 통과 시 곧바로 제출 · 목록에 추가: '제출 대기' 카드에만 쌓고 직접 제출">
             <button type="button" data-mode="auto" role="radio" aria-checked="true">자동 제출</button>
@@ -304,25 +301,25 @@
               <span class="pl-title">무작위 탐색 <span class="micro">explore</span></span>
               <span class="pl-sub" id="pl-rand-sub">신규 유전체 생성 · 밴딧 —</span>
             </span>
-            <span class="pl-count" id="pl-rand-count">—</span>
+            <span class="pl-count" id="pl-rand-count">–</span>
           </div>
           <div class="pl-edge"></div>
           <div class="pl-node pl-plain">
             <span class="pl-ico">02</span>
             <span class="pl-body">
               <span class="pl-title">시뮬레이션 <span class="micro">backtest</span></span>
-              <span class="pl-sub" id="pl-sim-sub">—</span>
+              <span class="pl-sub" id="pl-sim-sub">–</span>
             </span>
-            <span class="pl-count" id="pl-sim-count">—</span>
+            <span class="pl-count" id="pl-sim-count">–</span>
           </div>
           <div class="pl-edge"></div>
           <div class="pl-node pl-acc">
             <span class="pl-ico">03</span>
             <span class="pl-body">
               <span class="pl-title">게이트 <span class="micro">selection</span></span>
-              <span class="pl-sub" id="pl-gate-sub">—</span>
+              <span class="pl-sub" id="pl-gate-sub">–</span>
             </span>
-            <span class="pl-count" id="pl-gate-count">—</span>
+            <span class="pl-count" id="pl-gate-count">–</span>
           </div>
           <div class="pl-edge"></div>
           <div class="pl-node pl-acc">
@@ -340,7 +337,7 @@
               <span class="pl-title">교차 / 변이 <span class="micro">crossover · mutate</span></span>
               <span class="pl-sub">엘리트 유전자 재조합 → 다음 세대 자식</span>
             </span>
-            <span class="pl-count" id="pl-xo-count">—</span>
+            <span class="pl-count" id="pl-xo-count">–</span>
           </div>
           <div class="pl-edge"></div>
           <div class="pl-node pl-mut">
@@ -356,7 +353,7 @@
             <span class="pl-ico">07</span>
             <span class="pl-body">
               <span class="pl-title">제출 <span class="micro">submit</span></span>
-              <span class="pl-sub" id="pl-submit-sub">—</span>
+              <span class="pl-sub" id="pl-submit-sub">–</span>
             </span>
             <span class="pl-count" id="pl-submit-count">0</span>
           </div>
@@ -587,6 +584,6 @@
     </div>
   </main>
 
-  <script src="/app.js?v=40" defer></script>
+  <script src="/app.js?v=20261203" defer></script>
 </body>
 </html>

@@ -28,6 +28,7 @@ import threading
 
 from flask import Flask, jsonify, make_response, request, Response, send_from_directory
 
+from . import criteria
 from . import auth as _auth
 from . import db as _db
 from . import worker as _worker
@@ -1048,7 +1049,12 @@ def api_submit_queue():
     uid, err = _require_user()
     if err:
         return err
-    return jsonify({'ok': True, 'rows': _db.submit_queue_list(uid)})
+    rows = _db.submit_queue_list(uid)
+    for row in rows:
+        turnover, margin = criteria.queue_cost_metrics(row.get('metrics') or {})
+        row['turnover_pct'] = None if turnover is None else turnover * 100
+        row['margin_bps'] = None if margin is None else margin * 10000
+    return jsonify({'ok': True, 'rows': rows})
 
 
 @app.route('/api/submit_queue/add', methods=['POST'])

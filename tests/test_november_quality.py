@@ -143,7 +143,7 @@ def test_pyramid_priority_stays_inside_margin_and_fresh_tiers(monkeypatch):
     counts = {'GLB/D1/PV': 3}
     full, short, thin = row(1, 'GLB/D1/PV'), row(2, 'GLB/D1/NEWS'), row(3, 'GLB/D1/NEWS', .0001)
     assert max([full, short, thin], key=lambda r: w._drain_key(r, set(), counts)) is short
-    assert not w._drain_key(short, set(), None)[2]
+    assert not w._drain_key(short, set(), None)[3]
 
 
 def test_os_api_reads_without_auth_or_is_overwrite():
@@ -323,3 +323,22 @@ def test_stuck_retry_skips_queued_low_margin(monkeypatch):
     monkeypatch.setattr(worker, '_log_quiet', lambda *a: None)
     worker._retry_stuck_submits(1, 'u', 'p')
     assert seen == ['1', '2']
+
+
+def test_submit_queue_api_displays_normalized_metrics(user, monkeypatch):
+    from server import app as web
+    monkeypatch.setattr(web, '_current_user_id', lambda: user)
+    examples = [
+        ('legacy', {'turnover': '22.87%', 'margin': '8.71bps'}, (22.87, 8.71)),
+        ('derived', {'turnover': .10, 'returns': .0504}, (10, 10)),
+        ('boundary', {'turnover': .1004, 'margin': .00099996}, (10.04, 9.9996)),
+        ('missing', {}, (None, None)),
+    ]
+    for wid, metrics, _ in examples:
+        db.submit_queue_add(user, wqb_alpha_id=wid, kind='budget', metrics=metrics)
+    response = web.app.test_client().get('/api/submit_queue')
+    assert response.status_code == 200
+    rows = {r['wqb_alpha_id']: r for r in response.get_json()['rows']}
+    for wid, _, expected in examples:
+        actual = (rows[wid]['turnover_pct'], rows[wid]['margin_bps'])
+        assert actual == (pytest.approx(expected) if wid != 'missing' else expected)

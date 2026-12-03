@@ -2,27 +2,25 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#F5F1E8" />
+  <meta name="theme-color" content="#f2f5f5" />
   <title>GenomicWQB</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* GenomicWQB 모바일 — 종이/잉크 원장(Ledger) 테마 압축판. 데스크톱 style.css 와 동일 팔레트.
        카드/필배지/글로우 없음 — 괘선 구획 + 단일 주묵(장부 적색) 액센트. */
     :root {
-      --paper: #F5F1E8; --paper-dim: #EDE8DB;
-      --ink: #1C1914; --ink-soft: #4A443A; --ink-faint: #6E675A;
+      --paper: #f2f5f5; --paper-dim: #e4ecea;
+      --ink: #172c2a; --ink-soft: #364d49; --ink-faint: #4d6661;
       --rule: rgba(28,25,20,0.8); --hairline: rgba(28,25,20,0.18); --hairline-soft: rgba(28,25,20,0.1);
-      --red: #A63A22; --red-deep: #8C2F1A; --red-soft: #F0E2E0;
+      --red: #096758; --red-deep: #094c42; --red-soft: #dcede8;
+      --error: #9c3025; --error-soft: #fae9e7;
       --ok: #3F6B45; --gold: #8C6D3B;
-      --o-rand: var(--ink); --o-mut: var(--gold); --o-xo: var(--ok);
-      --o-fix: var(--red-deep); --o-etc: var(--ink-faint);
-      --serif: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
-      --sans: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --o-rand: #263547; --o-mut: #976215; --o-xo: #28724b;
+      --o-fix: #7b4594; --o-etc: #697581;
+      --serif: 'Arial Black', 'Malgun Gothic', Arial, sans-serif;
+      --sans: 'Malgun Gothic', Arial, sans-serif;
+      --mono: 'Malgun Gothic', Arial, sans-serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
@@ -51,10 +49,10 @@
       position: sticky; top: 0; z-index: 10;
     }
     .brand { line-height: 1.1; }
-    .brand-main { font-family: var(--serif); font-weight: 900; font-size: 16px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .brand-main { font-family: var(--serif); font-weight: 900; font-size: 16px; letter-spacing: 0.02em; text-transform: none; }
     .brand-main .accent { color: var(--red); }
-    .brand-sub { font-family: var(--mono); font-size: 8px; letter-spacing: 0.26em; color: var(--ink-faint); text-transform: uppercase; margin-top: 3px; }
-    .who { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.26em; color: var(--ink-faint); text-transform: none; margin-top: 3px; }
+    .who { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-logout {
       background: none; border: 0; color: var(--red);
       border-bottom: 1px solid transparent; padding: 4px 0; font-size: 12px; font-family: var(--mono);
@@ -73,8 +71,8 @@
     }
 
     .micro {
-      font-family: var(--mono); font-size: 9.5px; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: none; color: var(--ink-faint);
     }
 
     /* ── 로그인 카드 — 괘선으로만 구획, 배경 박스 없음 ── */
@@ -85,7 +83,7 @@
     }
     .login-card h1 { font-family: var(--serif); font-weight: 900; font-size: 22px; margin: 0 0 6px; }
     .login-card .sub { color: var(--ink-soft); font-size: 12.5px; margin-bottom: 18px; line-height: 1.55; }
-    .login-card label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin-top: 14px; }
+    .login-card label { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: none; color: var(--ink-faint); margin-top: 14px; }
     .login-card input {
       width: 100%; margin-top: 6px;
       background: transparent; color: var(--ink);
@@ -105,7 +103,7 @@
     .login-card button:disabled { opacity: 0.5; }
     .err {
       margin-top: 14px; padding: 10px 0 0; font-size: 12.5px;
-      color: var(--red-deep); border-top: 1px solid var(--hairline);
+      color: var(--error); border-top: 1px solid var(--hairline);
     }
     .err:empty { display: none; border: 0; }
     .full-link {
@@ -127,13 +125,13 @@
       display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
       padding: 14px 0 10px; border-bottom: 1px solid var(--rule); margin-bottom: 10px;
     }
-    .mcard-head h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 14.5px; }
+    .mcard-head h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 14.5px; }
     .mcard-head .micro { margin-left: 2px; }
     .mcard-head .tools { margin-left: auto; }
 
     /* 접기/펼치기 — 헤더 클릭 토글, 헤더만 남기고 나머지 숨김 */
     .mcard.collapsible .mcard-head { cursor: pointer; user-select: none; -webkit-user-select: none; }
-    .mcard-head .rs-chev { color: var(--ink-faint); font-size: 11px; margin-left: 4px; transition: transform 0.18s ease; flex: none; }
+    .mcard-head .rs-chev { color: var(--ink-faint); font-size: 12px; margin-left: 4px; transition: transform 0.18s ease; flex: none; }
     .mcard-head .rs-chev.tools { margin-left: auto; }   /* 헤더에 다른 도구가 없으면 오른쪽 끝 */
     .mcard.collapsed .rs-chev { transform: rotate(-90deg); }
     .mcard.collapsed > :not(.mcard-head) { display: none; }
@@ -146,22 +144,22 @@
     }
     .mpager { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; padding: 10px 0 2px; }
     .mpager button {
-      font-family: var(--mono); font-size: 11px; min-width: 28px; padding: 5px 6px;
+      font-family: var(--mono); font-size: 12px; min-width: 28px; padding: 5px 6px;
       background: var(--paper); color: var(--ink-soft); border: 1px solid var(--hairline);
     }
     .mpager button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .mpager .gap { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); padding: 0 2px; }
-    .mtable { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .mpager .gap { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); padding: 0 2px; }
+    .mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
     .mtable th {
-      font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--ink-faint); text-align: left;
+      font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: none; color: var(--ink-faint); text-align: left;
       padding: 5px 8px 5px 0; border-bottom: 1px solid var(--hairline); white-space: nowrap;
     }
     .mtable td {
       padding: 7px 8px 7px 0; border-bottom: 1px solid var(--hairline-soft);
       vertical-align: top; line-height: 1.4;
     }
-    .mtable td.dim { color: var(--ink-faint); font-family: var(--mono); font-size: 10.5px; white-space: nowrap; }
+    .mtable td.dim { color: var(--ink-faint); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
     .mtable td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; padding-right: 10px; }
     .mtable td.wrap { word-break: break-all; }
     .mtable td.ok { color: var(--ok); font-weight: 700; }
@@ -169,7 +167,7 @@
     .mtable tr.alpha-row:active { background: var(--paper-dim); }
     .mtable tr.alpha-row:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
     .mtable td.alpha-expr {
-      width: 100%; font-family: var(--mono); font-size: 10.5px; color: var(--ink);
+      width: 100%; font-family: var(--mono); font-size: 12px; color: var(--ink);
       white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
     }
 
@@ -177,12 +175,12 @@
     .chart-ctrl { display: flex; align-items: center; gap: 8px; padding: 0 0 4px; flex-wrap: wrap; }
     .seg-toggle { display: inline-flex; border: 1px solid var(--hairline); }
     .seg-toggle button {
-      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; padding: 5px 9px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; padding: 5px 9px;
       background: none; border: 0; color: var(--ink-faint); min-height: 30px;
     }
     .seg-toggle button.active { background: var(--ink); color: var(--paper); }
     .chart-ctrl select {
-      font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft);
+      font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
       background: var(--paper); border: 1px solid var(--hairline); border-radius: 0;
       padding: 5px 6px; min-height: 30px; margin-left: auto;
     }
@@ -212,7 +210,7 @@
       margin-bottom: 8px; font-weight: 600;
     }
     #persona-status { display: block; margin-top: 8px; font-size: 12px; color: var(--ink-soft); }
-    .persona-hint { display: block; margin-top: 6px; font-size: 11.5px; color: var(--ink-soft); }
+    .persona-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
     .persona-hint b { color: var(--ink); }
     .persona-open {
       width: 100%; padding: 11px 12px; margin-bottom: 12px; border-radius: 0;
@@ -222,14 +220,14 @@
 
     /* ── 히어로 (라운드 + run pill) ── */
     .hero { padding: 18px 0 14px; display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--rule); }
-    .hero .round-big { line-height: 1; }
+    .hero .round-big { line-height: 1.3; }
     .hero .round-big .n { font-family: var(--mono); font-size: 38px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .hero .round-big .cap { display: block; margin-bottom: 6px; }
     .hero .hero-side { margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 7px; align-items: flex-end; }
     .run-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em;
-      color: var(--ink-faint); text-transform: uppercase;
+      font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      color: var(--ink-faint); text-transform: none;
     }
     .run-pill .dot { width: 7px; height: 7px; border-radius: 0; background: var(--ink-faint); }
     .run-pill.is-running { color: var(--red); }
@@ -237,7 +235,7 @@
     .run-pill.is-paused { color: var(--gold); }
     .run-pill.is-paused .dot { background: var(--gold); }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
-    .hero-sub { font-size: 11px; color: var(--ink-faint); max-width: 170px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hero-sub { font-size: 12px; color: var(--ink-faint); max-width: 170px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .ctrl-row { display: flex; gap: 10px; padding: 0 0 16px; }
     .btn-ctrl {
@@ -270,7 +268,7 @@
     #evo-chart { display: block; width: 100%; height: 190px; }
     #evo-comp { display: block; width: 100%; height: 30px; margin-top: 2px; }
     .legend-row { display: flex; gap: 13px; flex-wrap: wrap; padding: 8px 0 12px; }
-    .lg { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+    .lg { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-transform: none; letter-spacing: 0.03em; }
     .lg .sw { width: 7px; height: 7px; border-radius: 0; }
     .lg .sw.rand { background: var(--o-rand); } .lg .sw.mut { background: var(--o-mut); }
     .lg .sw.xo { background: var(--o-xo); } .lg .sw.fix { background: var(--o-fix); }
@@ -286,19 +284,19 @@
       position: absolute; z-index: 5; pointer-events: none;
       max-width: 240px;
       background: var(--paper); border: 1px solid var(--rule); border-radius: 0;
-      padding: 9px 11px; font-size: 11.5px; line-height: 1.5;
+      padding: 9px 11px; font-size: 12px; line-height: 1.5;
       display: none;
     }
-    .evo-tip .h { font-family: var(--mono); font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .evo-tip .h { font-family: var(--mono); font-weight: 600; margin-bottom: 3px; text-transform: none; letter-spacing: 0.03em; }
     .evo-tip .d { color: var(--ink-soft); }
-    .evo-tip .g { margin-top: 5px; font-family: var(--mono); font-size: 9.5px; color: var(--ink-faint); word-break: break-all; border-top: 1px solid var(--hairline); padding-top: 4px; }
+    .evo-tip .g { margin-top: 5px; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); word-break: break-all; border-top: 1px solid var(--hairline); padding-top: 4px; }
     .evo-empty { padding: 30px 14px; text-align: center; color: var(--ink-faint); font-size: 12px; }
 
     /* ── 라이브 피드 ── */
     .feed {
       background: var(--paper-dim);
       padding: 10px 12px 12px;
-      font-family: var(--mono); font-size: 11px; line-height: 1.5;
+      font-family: var(--mono); font-size: 12px; line-height: 1.5;
       color: var(--ink-soft);
       height: 340px; overflow-y: auto;
       overscroll-behavior: contain;
@@ -307,22 +305,22 @@
     .log-line { display: flex; gap: 9px; padding: 1.5px 0; }
     .log-line .ts {
       flex: none; width: 50px; text-align: right;
-      color: var(--ink-faint); font-size: 9.5px; line-height: 1.75; user-select: none;
+      color: var(--ink-faint); font-size: 12px; line-height: 1.75; user-select: none;
       white-space: nowrap;
     }
     .log-line .msg { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .log-line.lvl-warn .msg { color: var(--gold); }
-    .log-line.lvl-error .msg { color: var(--red-deep); }
+    .log-line.lvl-error .msg { color: var(--error); }
     .log-line.lvl-pass .msg { color: var(--ok); font-weight: 600; }
     .feed.core-only .log-line.lvl-info { display: none; }
     .log-divider { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; }
     .log-divider .ld-chip {
-      flex: none; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.09em;
-      border: 1px solid currentColor; border-radius: 0; padding: 1.5px 8px; white-space: nowrap; text-transform: uppercase;
+      flex: none; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.09em;
+      border: 1px solid currentColor; border-radius: 0; padding: 1.5px 8px; white-space: nowrap; text-transform: none;
     }
     .log-divider .ld-sum {
       flex: none; max-width: 55%;
-      color: var(--ink-soft); font-size: 9.5px;
+      color: var(--ink-soft); font-size: 12px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .log-divider .ld-line { flex: 1 1 8px; height: 1px; background: currentColor; opacity: 0.35; min-width: 8px; }
@@ -334,13 +332,13 @@
     .log-divider.round-color-5 { color: var(--red-deep); }
     .core-toggle {
       display: inline-flex; align-items: center; gap: 6px;
-      font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em;
+      font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-transform: none; letter-spacing: 0.04em;
     }
     .core-toggle input { accent-color: var(--red); width: 15px; height: 15px; margin: 0; }
     .recent-empty { padding: 16px; text-align: center; color: var(--ink-faint); font-size: 12px; }
 
     /* ── 하단 ── */
-    .updated-row { text-align: right; font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin: 8px 2px 14px; }
+    .updated-row { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin: 8px 2px 14px; }
     .desktop-btn-row { text-align: center; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
     .desktop-btn-row a {
       display: inline-block; padding: 11px 22px;
@@ -349,13 +347,13 @@
       min-height: 44px;
     }
     .desktop-btn-row a:active { border-color: var(--red); color: var(--red); }
-    .desktop-hint { display: block; margin-top: 8px; color: var(--ink-faint); font-size: 10.5px; }
+    .desktop-hint { display: block; margin-top: 8px; color: var(--ink-faint); font-size: 12px; }
 
     /* ── 제출 알파 상세 ── */
     .alpha-dlg {
       width: min(720px, calc(100vw - 24px)); max-height: 90vh; padding: 0;
       background: var(--paper); color: var(--ink); border: 1px solid var(--rule);
-      box-shadow: 0 18px 48px rgba(28, 25, 20, 0.24);
+      box-shadow: 0 4px 12px rgba(22, 45, 42, 0.15);
     }
     .alpha-dlg::backdrop { background: rgba(28, 25, 20, 0.42); }
     .ad-head {
@@ -370,10 +368,10 @@
     }
     .ad-body { padding: 14px; overflow: auto; max-height: calc(90vh - 62px); }
     .ad-body h4 {
-      margin: 17px 0 7px; font-family: var(--mono); font-size: 10px;
+      margin: 17px 0 7px; font-family: var(--mono); font-size: 12px;
       letter-spacing: 0.14em; color: var(--ink-faint);
     }
-    .ad-meta { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; font-size: 11px; }
+    .ad-meta { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; font-size: 12px; }
     .ad-meta dt { font-family: var(--mono); color: var(--ink-faint); }
     .ad-meta dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
     .ad-stats {
@@ -381,30 +379,54 @@
       margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hairline-soft);
     }
     .ad-stats span { display: flex; flex-direction: column; gap: 2px; }
-    .ad-stats em { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--ink-faint); }
+    .ad-stats em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
     .ad-stats b { font-family: var(--serif); font-size: 18px; }
     .ad-code {
       margin: 0; padding: 10px; background: var(--paper-dim); border: 1px solid var(--hairline-soft);
-      font-family: var(--mono); font-size: 11px; line-height: 1.55;
+      font-family: var(--mono); font-size: 12px; line-height: 1.55;
       white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
     }
-    .ad-code.err { color: var(--red-deep); }
+    .ad-code.err { color: var(--error); }
     .ad-checks { display: flex; gap: 6px; flex-wrap: wrap; }
-    .ad-chip { font-family: var(--mono); font-size: 10px; padding: 3px 6px; border: 1px solid var(--hairline); }
+    .ad-chip { font-family: var(--mono); font-size: 12px; padding: 3px 6px; border: 1px solid var(--hairline); }
     .ad-chip.pass { color: var(--ok); border-color: rgba(63, 107, 69, 0.45); }
-    .ad-chip.fail { color: var(--red-deep); border-color: rgba(140, 47, 26, 0.45); background: var(--red-soft); }
+    .ad-chip.fail { color: var(--error); border-color: rgba(140, 47, 26, 0.45); background: var(--error-soft); }
 
     @media (prefers-reduced-motion: reduce) {
       .run-pill.is-running .dot { animation: none; }
       * { transition: none !important; }
     }
+  
+    body { font-variant-numeric: tabular-nums; }
+    header.topbar { background: white; border-color: var(--hairline); }
+    .brand-main { text-transform: none; font-size: 22px; letter-spacing: -.04em; }
+    .brand-sub, .micro, .mtable th { font-size: 12px; letter-spacing: .02em; }
+    .login-card, .mcard { background: white; padding: 18px; border: 1px solid var(--hairline); border-radius: 8px; margin-bottom: 12px; }
+    .login-card { padding: 24px; margin-top: 20px; }
+    .login-card h1 { font-size: 27px; }
+    .login-card label { font-size: 13px; letter-spacing: 0; text-transform: none; }
+    .login-card input { background: #f7f9f9; border: 1px solid var(--hairline); padding: 12px; border-radius: 5px; }
+    .login-card button[type=submit] { background: var(--red); border: none; border-radius: 5px; }
+    .mcard-head { padding-top: 0; border-color: var(--hairline); }
+    .mcard-head h2 { font-size: 17px; }
+    .mcard-head h2 + .micro:not(.tools) { display: none; }
+    .collapsed .mcard-head { margin: 0; padding: 0; border: 0; }
+    .mtable td { font-size: 12px; }
+    #sq-table { table-layout: fixed; }
+    #sq-table th, #sq-table td { padding-right: 3px; letter-spacing: normal; white-space: normal; overflow-wrap: anywhere; }
+    #sq-table th:nth-child(2) { width: 21%; }
+    #sq-table th:nth-child(5) { width: 20%; }
+    #sq-table th:first-child, #sq-table th:last-child { width: 12%; }
+    #sq-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  .feed:empty { display: none; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <div class="brand-main">Genomic<span class="accent">WQB</span></div>
-      <div class="brand-sub">Evolution Observatory</div>
+      <div class="brand-sub">알파 리서치</div>
     </div>
     <div id="user-row" hidden>
       <span class="who" id="user-name"></span>
@@ -451,7 +473,7 @@
         <div class="hero">
           <div class="round-big">
             <span class="micro cap">현재 라운드</span>
-            <span class="n" id="cur-round">—</span>
+            <span class="n" id="cur-round">–</span>
           </div>
           <div class="hero-side">
             <span class="run-pill" id="run-pill"><span class="dot"></span><span id="run-tag">idle</span></span>
@@ -471,7 +493,7 @@
           <span class="value" id="completed-round">0</span>
         </div>
         <div class="stat s-acc">
-          <span class="micro">Added</span>
+          <span class="micro">제출 성공</span>
           <span class="value" id="submitted-count">0</span>
         </div>
         <div class="stat s-warn">
@@ -487,7 +509,7 @@
       <!-- 라이브 피드 -->
       <div class="mcard">
         <div class="mcard-head">
-          <h3>라이브 피드</h3><span class="micro">Live</span>
+          <h2>라이브 피드</h2><span class="micro">Live</span>
           <div class="tools">
             <label class="core-toggle"><input type="checkbox" id="core-only" checked /> 핵심만</label>
           </div>
@@ -499,7 +521,7 @@
       <!-- 제출 내역 -->
       <div class="mcard collapsible" data-fold-key="sh" data-fold-default="closed">
         <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
-          <h3>제출 내역</h3><span class="micro">Submitted</span>
+          <h2>제출 내역</h2><span class="micro">Submitted</span>
           <span class="tools micro" id="sh-count"></span>
           <span class="rs-chev" aria-hidden="true">▾</span>
         </div>
@@ -515,13 +537,13 @@
       <!-- 제출 대기 — 읽기 전용(제출·삭제는 데스크톱에서) -->
       <div class="mcard collapsible" data-fold-key="sq" data-fold-default="closed">
         <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
-          <h3>제출 대기</h3><span class="micro">Queue</span>
+          <h2>제출 대기</h2><span class="micro">Queue</span>
           <span class="tools micro" id="sq-count"></span>
           <span class="rs-chev" aria-hidden="true">▾</span>
         </div>
         <div class="mtable-wrap">
           <table class="mtable" id="sq-table">
-            <thead><tr><th>종류</th><th>알파</th><th>Sharpe</th><th>Turn</th><th>상태</th></tr></thead>
+            <thead><tr><th>종류</th><th>알파</th><th>Sharpe</th><th>회전율 (%)</th><th>마진 (bps)</th><th>상태</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -532,7 +554,7 @@
       <!-- 진화 궤적 — 데스크톱과 동일(지표 토글·게이트선·계보선) -->
       <div class="mcard collapsible" id="evo-card" data-fold-key="evo" data-fold-default="closed">
         <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
-          <h3>진화 궤적</h3><span class="micro">Evolution Trace</span>
+          <h2>진화 궤적</h2><span class="micro">Evolution Trace</span>
           <span class="rs-chev tools" aria-hidden="true">▾</span>
         </div>
         <div class="chart-ctrl">
@@ -592,7 +614,7 @@
     let pollTimer = null;
     let evoTimer = null;
 
-    const ORIGIN_COLOR = { rand: '#1C1914', mut: '#8C6D3B', xo: '#3F6B45', fix: '#8C2F1A', etc: '#6E675A' };
+    const ORIGIN_COLOR = { rand: 'var(--o-rand)', mut: 'var(--o-mut)', xo: 'var(--o-xo)', fix: 'var(--o-fix)', etc: 'var(--o-etc)' };
     const ORIGIN_LABEL = { rand: '탐색', mut: '변이', xo: '교차', fix: '개선', etc: '기타' };
     // alphas.origin → 버킷. desc 의 [rand|mut|xo] 태그는 옛 행 폴백이다.
     // 새 오퍼레이터는 여기에 등록해야 한다 (app.js 의 ORIGIN_OP 와 같은 표).
@@ -639,7 +661,7 @@
     function applyStatus(s) {
       // focused sub-round 일 때 'N-M' 으로 표기 (예: 137-1).
       const lbl = s.current_round_label || (s.current_round != null ? String(s.current_round) : null);
-      $('#cur-round').textContent = lbl && lbl !== '—' ? `#${lbl}` : '—';
+      $('#cur-round').textContent = lbl && lbl !== '—' ? `#${lbl}` : '–';
       $('#cur-status').textContent = s.current_status || '';
       $('#completed-round').textContent = String(s.last_round_num || 0);
       $('#submitted-count').textContent = String(s.submitted_count || 0);
@@ -886,7 +908,7 @@
         const v = lo + (hi - lo) * (t / 4);
         svg.appendChild(svgEl('line', { x1: mL, x2: W - mR, y1: y(v), y2: y(v),
                                         stroke: 'rgba(28,25,20,0.1)', 'stroke-width': 1 }));
-        const lbl = svgEl('text', { x: mL - 6, y: y(v) + 3, 'text-anchor': 'end', fill: '#6E675A',
+        const lbl = svgEl('text', { x: mL - 6, y: y(v) + 3, 'text-anchor': 'end', fill: '#4d6661',
                                     'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
         lbl.textContent = metric === 'sharpe' ? v.toFixed(1) : String(Math.round(v));
         svg.appendChild(lbl);
@@ -916,7 +938,7 @@
       for (let i = 0; i < n; i += step) {
         const g = groups[i];
         if (g.phase > 0) continue;
-        const lbl = svgEl('text', { x: xOf(i), y: H - 3, 'text-anchor': 'middle', fill: '#6E675A',
+        const lbl = svgEl('text', { x: xOf(i), y: H - 3, 'text-anchor': 'middle', fill: '#4d6661',
                                     'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
         lbl.textContent = 'R' + g.roundNum;
         svg.appendChild(lbl);
@@ -944,7 +966,7 @@
             r: submitted ? 3.6 : 2.5,
             fill: ORIGIN_COLOR[o.op] || ORIGIN_COLOR.etc,
             'fill-opacity': submitted ? 1 : 0.8,
-            stroke: submitted ? '#1C1914' : '#F5F1E8',
+            stroke: submitted ? '#172c2a' : '#f2f5f5',
             'stroke-width': submitted ? 1.3 : 0.8,
           }));
           if (a.id != null) pos.set(Number(a.id), [cx, cy]);
@@ -1237,6 +1259,15 @@
       renderQueue();
     }
 
+    function queueMetric(value) {
+      if (!Number.isFinite(value)) return '–';
+      const rounded = Number(value.toFixed(4));
+      if (Number.isInteger(rounded) && Math.abs(value - rounded) > 1e-12 * Math.max(1, Math.abs(value))) {
+        return (value < rounded ? '<' : '>') + rounded;
+      }
+      return String(rounded);
+    }
+
     function renderQueue() {
       const pages = Math.max(1, Math.ceil(sqRows.length / SQ_PAGE));
       sqPage = Math.min(sqPage, pages - 1);
@@ -1260,10 +1291,11 @@
                 '#sq-empty', '#sq-count', (row) => {
         const tr = document.createElement('tr');
         const m = row.metrics || {};
-        tr.appendChild(_td(row.kind === 'theme' ? '🎯 테마' : '📆 예산', 'dim'));
+        tr.appendChild(_td(row.kind === 'theme' ? '테마' : row.kind === 'manual' ? '수동' : row.kind === 'super' ? '슈퍼' : '예산', 'dim'));
         tr.appendChild(_td(row.wqb_alpha_id, 'dim'));
         tr.appendChild(_td(_num(m.sharpe), 'num'));
-        tr.appendChild(_td(m.turnover != null ? (Number(m.turnover) * 100).toFixed(0) + '%' : '—', 'num'));
+        tr.appendChild(_td(queueMetric(row.turnover_pct), 'num'));
+        tr.appendChild(_td(queueMetric(row.margin_bps), 'num'));
         tr.appendChild(_td(SQ_STATUS[row.status] || row.status));
         return tr;
       });
